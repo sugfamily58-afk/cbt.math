@@ -1,0 +1,1133 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="color-scheme" content="light">
+
+<title>CBT Math Grade 5</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  font-family:Arial,sans-serif;
+
+  background:#f1f5f9;
+
+  color:#1e293b;
+
+}
+
+header{
+
+  background:#164e63;
+
+  color:white;
+
+  padding:20px;
+
+  text-align:center;
+
+}
+
+header h1{margin:0;font-size:23px}
+
+header p{margin:7px 0 0;font-size:13px}
+
+.container{
+
+  max-width:950px;
+
+  margin:20px auto;
+
+  padding:15px;
+
+}
+
+.card{
+
+  background:white;
+
+  padding:22px;
+
+  border-radius:14px;
+
+  box-shadow:0 3px 12px #0000000d;
+
+  margin-bottom:15px;
+
+}
+
+.hidden{display:none!important}
+
+label{font-weight:bold;font-size:14px}
+
+input[type=text]{
+
+  width:100%;
+
+  padding:13px;
+
+  margin-top:8px;
+
+  border:1px solid #cbd5e1;
+
+  border-radius:8px;
+
+  font-size:16px;
+
+}
+
+button{
+
+  border:0;
+
+  border-radius:8px;
+
+  padding:12px 18px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  font-size:14px;
+
+}
+
+.primary{background:#0e7490;color:white}
+
+.secondary{background:#e2e8f0;color:#334155}
+
+.danger{background:#dc2626;color:white}
+
+.success{background:#15803d;color:white}
+
+button:disabled{opacity:.4;cursor:not-allowed}
+
+.info{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  font-weight:bold;
+
+}
+
+.timer{
+
+  color:#dc2626;
+
+  font-size:19px;
+
+}
+
+.progress{
+
+  height:9px;
+
+  background:#e2e8f0;
+
+  border-radius:10px;
+
+  overflow:hidden;
+
+  margin:15px 0;
+
+}
+
+.progress-bar{
+
+  height:100%;
+
+  width:0;
+
+  background:#0891b2;
+
+}
+
+.layout{
+
+  display:grid;
+
+  grid-template-columns:1fr 210px;
+
+  gap:15px;
+
+}
+
+.question-title{
+
+  color:#0e7490;
+
+  font-weight:bold;
+
+  font-size:14px;
+
+  margin-bottom:12px;
+
+}
+
+.question{
+
+  font-size:19px;
+
+  font-weight:bold;
+
+  line-height:1.6;
+
+  margin:15px 0 20px;
+
+}
+
+.option{
+
+  display:block;
+
+  border:1px solid #cbd5e1;
+
+  border-radius:9px;
+
+  padding:13px;
+
+  margin:10px 0;
+
+  cursor:pointer;
+
+  font-size:16px;
+
+}
+
+.option:has(input:checked){
+
+  background:#ecfeff;
+
+  border-color:#0891b2;
+
+}
+
+.option input{margin-right:10px}
+
+.nav-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(5,1fr);
+
+  gap:7px;
+
+  margin-top:12px;
+
+}
+
+.nav-grid button{
+
+  padding:10px 0;
+
+  background:#e2e8f0;
+
+  color:#334155;
+
+}
+
+.nav-grid button.active{
+
+  background:#0e7490;
+
+  color:white;
+
+}
+
+.nav-grid button.answered{
+
+  background:#16a34a;
+
+  color:white;
+
+}
+
+.nav-grid button.active.answered{
+
+  background:#0e7490;
+
+  outline:3px solid #bae6fd;
+
+}
+
+.controls{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:10px;
+
+  margin-top:25px;
+
+}
+
+.controls button{flex:1}
+
+.small{font-size:12px;color:#64748b;line-height:1.7}
+
+#result{text-align:center}
+
+.score{
+
+  font-size:54px;
+
+  font-weight:bold;
+
+  color:#0e7490;
+
+  margin:15px;
+
+}
+
+.review-item{
+
+  border-bottom:1px solid #e2e8f0;
+
+  padding:15px 0;
+
+  text-align:left;
+
+  line-height:1.7;
+
+}
+
+.correct{color:#15803d;font-weight:bold}
+
+.wrong{color:#dc2626;font-weight:bold}
+
+@media(max-width:650px){
+
+ .layout{grid-template-columns:1fr}
+
+ .question{font-size:17px}
+
+ .card{padding:16px}
+
+ header h1{font-size:19px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>CBT MATHEMATICS</h1>
+
+<p>GRADE 5 PRIMARY | FOUR OPERATIONS WITH DECIMALS</p>
+
+</header>
+
+<div class="container">
+
+<!-- START PAGE -->
+
+<div class="card" id="start">
+
+<h2>Welcome to Math Test!</h2>
+
+<p>Complete all questions carefully. Good luck!</p>
+
+<label>Student Name</label>
+
+<input type="text" id="studentName" placeholder="Enter your full name">
+
+<br><br>
+
+<div class="small">
+
+<b>Test Information</b><br>
+
+Subject: Mathematics<br>
+
+Grade: 5 Primary<br>
+
+Total Questions: 27<br>
+
+Time Limit: 60 Minutes<br>
+
+Question Types: Multiple Choice & Short Answer
+
+</div>
+
+<br>
+
+<button class="primary" onclick="startTest()">START EXAM</button>
+
+</div>
+
+<!-- EXAM PAGE -->
+
+<div id="exam" class="hidden">
+
+<div class="card">
+
+<div class="info">
+
+<span id="nameDisplay"></span>
+
+<span class="timer" id="timer">60:00</span>
+
+</div>
+
+<div class="progress">
+
+<div class="progress-bar" id="progressBar"></div>
+
+</div>
+
+<div class="small" id="progressText">0 of 27 questions answered</div>
+
+</div>
+
+<div class="layout">
+
+<div class="card">
+
+<div class="question-title" id="section"></div>
+
+<div class="small" id="questionNumber"></div>
+
+<div class="question" id="questionText"></div>
+
+<div id="answers"></div>
+
+<div class="controls">
+
+<button class="secondary" id="prevBtn" onclick="move(-1)">← Previous</button>
+
+<button class="primary" id="nextBtn" onclick="move(1)">Next →</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<b>Question Navigator</b>
+
+<div class="nav-grid" id="navigator"></div>
+
+<hr>
+
+<div class="small">
+
+🟦 Current question<br>
+
+🟩 Answered<br>
+
+⬜ Not answered
+
+</div>
+
+<br>
+
+<button class="danger" style="width:100%" onclick="confirmSubmit()">SUBMIT TEST</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RESULT PAGE -->
+
+<div class="card hidden" id="result">
+
+<h2>EXAM COMPLETED!</h2>
+
+<p id="resultName"></p>
+
+<div class="score" id="score"></div>
+
+<h3 id="grade"></h3>
+
+<p id="summary"></p>
+
+<button class="primary" onclick="showReview()">VIEW ANSWERS & EXPLANATIONS</button>
+
+</div>
+
+<!-- REVIEW PAGE -->
+
+<div class="card hidden" id="review">
+
+<h2>Answer Review</h2>
+
+<div id="reviewContent"></div>
+
+<button class="primary" onclick="window.print()">PRINT RESULT</button>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+
+section:"PART A – FRACTIONS AND DECIMALS",
+
+q:"Convert 3/10 into a decimal.",
+
+opts:["0.03","0.3","3.0","0.13"],
+
+a:1,exp:"3 ÷ 10 = 0.3"
+
+},
+
+{
+
+section:"PART A – FRACTIONS AND DECIMALS",
+
+q:"Convert 7/20 into a decimal.",
+
+opts:["0.25","0.35","0.7","0.75"],
+
+a:1,exp:"7 ÷ 20 = 0.35"
+
+},
+
+{
+
+section:"PART A – FRACTIONS AND DECIMALS",
+
+q:"Convert 0.45 into a fraction in its simplest form.",
+
+opts:["4/5","9/20","45/10","1/4"],
+
+a:1,exp:"0.45 = 45/100 = 9/20"
+
+},
+
+{
+
+section:"PART A – FRACTIONS AND DECIMALS",
+
+q:"Convert 0.8 into a fraction in its simplest form.",
+
+type:"text",a:["4/5","0.8"],exp:"0.8 = 8/10 = 4/5"
+
+},
+
+{
+
+section:"PART A – FRACTIONS AND DECIMALS",
+
+q:"Convert 3/4 into a decimal.",
+
+type:"text",a:["0.75"],exp:"3 ÷ 4 = 0.75"
+
+},
+
+{
+
+section:"PART A – FRACTIONS AND DECIMALS",
+
+q:"Convert 1.25 into a fraction in its simplest form.",
+
+type:"text",a:["5/4","1 1/4","1.25"],exp:"1.25 = 125/100 = 5/4"
+
+},
+
+{
+
+section:"PART B – ADDITION AND SUBTRACTION",
+
+q:"Calculate: 12.45 + 6.78",
+
+type:"text",a:["19.23"],exp:"12.45 + 6.78 = 19.23"
+
+},
+
+{
+
+section:"PART B – ADDITION AND SUBTRACTION",
+
+q:"Calculate: 25.60 − 13.85",
+
+type:"text",a:["11.75"],exp:"25.60 − 13.85 = 11.75"
+
+},
+
+{
+
+section:"PART B – ADDITION AND SUBTRACTION",
+
+q:"Calculate: 8.375 + 12.46",
+
+type:"text",a:["20.835"],exp:"8.375 + 12.460 = 20.835"
+
+},
+
+{
+
+section:"PART B – ADDITION AND SUBTRACTION",
+
+q:"Calculate: 40 − 17.625",
+
+type:"text",a:["22.375"],exp:"40.000 − 17.625 = 22.375"
+
+},
+
+{
+
+section:"PART B – ADDITION AND SUBTRACTION",
+
+q:"Calculate: 15.75 + 8.9 − 6.45",
+
+type:"text",a:["18.2","18.20"],exp:"15.75 + 8.90 − 6.45 = 18.20"
+
+},
+
+{
+
+section:"PART C – MULTIPLICATION AND DIVISION",
+
+q:"Calculate: 3.5 × 4",
+
+type:"text",a:["14"],exp:"3.5 × 4 = 14"
+
+},
+
+{
+
+section:"PART C – MULTIPLICATION AND DIVISION",
+
+q:"Calculate: 2.4 × 1.5",
+
+type:"text",a:["3.6"],exp:"2.4 × 1.5 = 3.6"
+
+},
+
+{
+
+section:"PART C – MULTIPLICATION AND DIVISION",
+
+q:"Calculate: 12.6 ÷ 3",
+
+type:"text",a:["4.2"],exp:"12.6 ÷ 3 = 4.2"
+
+},
+
+{
+
+section:"PART C – MULTIPLICATION AND DIVISION",
+
+q:"Calculate: 8.4 ÷ 0.7",
+
+type:"text",a:["12"],exp:"8.4 ÷ 0.7 = 84 ÷ 7 = 12"
+
+},
+
+{
+
+section:"PART C – MULTIPLICATION AND DIVISION",
+
+q:"Calculate: 4.25 × 2.4",
+
+type:"text",a:["10.2"],exp:"4.25 × 2.4 = 10.2"
+
+},
+
+{
+
+section:"PART D – MULTIPLYING AND DIVIDING BY 10, 100 AND 1,000",
+
+q:"Calculate: 4.56 × 10",
+
+type:"text",a:["45.6"],exp:"Move the decimal point one place to the right."
+
+},
+
+{
+
+section:"PART D – MULTIPLYING AND DIVIDING BY 10, 100 AND 1,000",
+
+q:"Calculate: 3.75 × 100",
+
+type:"text",a:["375"],exp:"Move the decimal point two places to the right."
+
+},
+
+{
+
+section:"PART D – MULTIPLYING AND DIVIDING BY 10, 100 AND 1,000",
+
+q:"Calculate: 8.2 × 1,000",
+
+type:"text",a:["8200","8,200"],exp:"Move the decimal point three places to the right."
+
+},
+
+{
+
+section:"PART D – MULTIPLYING AND DIVIDING BY 10, 100 AND 1,000",
+
+q:"Calculate: 456.8 ÷ 10",
+
+type:"text",a:["45.68"],exp:"Move the decimal point one place to the left."
+
+},
+
+{
+
+section:"PART D – MULTIPLYING AND DIVIDING BY 10, 100 AND 1,000",
+
+q:"Calculate: 725.5 ÷ 100",
+
+type:"text",a:["7.255"],exp:"Move the decimal point two places to the left."
+
+},
+
+{
+
+section:"PART D – MULTIPLYING AND DIVIDING BY 10, 100 AND 1,000",
+
+q:"Calculate: 9,450 ÷ 1,000",
+
+type:"text",a:["9.45"],exp:"9,450 ÷ 1,000 = 9.45"
+
+},
+
+{
+
+section:"PART E – WORD PROBLEMS",
+
+q:"A student measures two classroom tables. The first table is 1.25 metres long and the second is 0.85 metres long. What is their total length?",
+
+type:"text",a:["2.1","2.10"],exp:"1.25 + 0.85 = 2.10 metres."
+
+},
+
+{
+
+section:"PART E – WORD PROBLEMS",
+
+q:"Sarah buys 2 notebooks at $2.75 each and 3 pencils at $0.80 each. How much does she spend altogether?",
+
+type:"text",a:["7.9","7.90"],exp:"(2 × 2.75) + (3 × 0.80) = 5.50 + 2.40 = $7.90."
+
+},
+
+{
+
+section:"PART E – WORD PROBLEMS",
+
+q:"A bottle contains 4.5 litres of orange juice. The juice is shared equally among 6 containers. How many litres are in each container?",
+
+type:"text",a:["0.75"],exp:"4.5 ÷ 6 = 0.75 litres."
+
+},
+
+{
+
+section:"PART E – WORD PROBLEMS",
+
+q:"Emma has 12.5 metres of ribbon. She uses 3.75 metres and 2.85 metres. How many metres does she have left?",
+
+type:"text",a:["5.9","5.90"],exp:"12.50 − 3.75 − 2.85 = 5.90 metres."
+
+},
+
+{
+
+section:"PART E – WORD PROBLEMS",
+
+q:"A rectangular classroom mat is 2.5 metres long and 1.2 metres wide. What is its area?",
+
+type:"text",a:["3","3.0"],exp:"Area = length × width = 2.5 × 1.2 = 3 square metres."
+
+}
+
+];
+
+let current=0;
+
+let answers=Array(questions.length).fill("");
+
+let time=3600;
+
+let timerInterval;
+
+let finished=false;
+
+let student="";
+
+function startTest(){
+
+ student=document.getElementById("studentName").value.trim();
+
+ if(!student){
+
+   alert("Please enter your name first!");
+
+   return;
+
+ }
+
+ document.getElementById("start").classList.add("hidden");
+
+ document.getElementById("exam").classList.remove("hidden");
+
+ document.getElementById("nameDisplay").textContent="Student: "+student;
+
+ createNavigator();
+
+ renderQuestion();
+
+ timerInterval=setInterval(()=>{
+
+   time--;
+
+   updateTimer();
+
+   if(time<=0){
+
+     clearInterval(timerInterval);
+
+     submitTest();
+
+   }
+
+ },1000);
+
+}
+
+function updateTimer(){
+
+ let m=Math.floor(time/60);
+
+ let s=time%60;
+
+ document.getElementById("timer").textContent=
+
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+ if(time<=300){
+
+   document.getElementById("timer").style.color="#dc2626";
+
+ }
+
+}
+
+function createNavigator(){
+
+ let nav=document.getElementById("navigator");
+
+ nav.innerHTML="";
+
+ questions.forEach((q,i)=>{
+
+   let b=document.createElement("button");
+
+   b.textContent=i+1;
+
+   b.onclick=()=>{current=i;renderQuestion()};
+
+   nav.appendChild(b);
+
+ });
+
+}
+
+function renderQuestion(){
+
+ let q=questions[current];
+
+ document.getElementById("section").textContent=q.section;
+
+ document.getElementById("questionNumber").textContent=
+
+ "Question "+(current+1)+" of "+questions.length;
+
+ document.getElementById("questionText").textContent=q.q;
+
+ let area=document.getElementById("answers");
+
+ area.innerHTML="";
+
+ if(q.type==="text"){
+
+   let input=document.createElement("input");
+
+   input.type="text";
+
+   input.placeholder="Type your answer here...";
+
+   input.value=answers[current];
+
+   input.autocomplete="off";
+
+   input.oninput=()=>{
+
+     answers[current]=input.value;
+
+     updateNavigator();
+
+   };
+
+   area.appendChild(input);
+
+ }else{
+
+   q.opts.forEach((opt,i)=>{
+
+     let label=document.createElement("label");
+
+     label.className="option";
+
+     let radio=document.createElement("input");
+
+     radio.type="radio";
+
+     radio.name="answer";
+
+     radio.value=i;
+
+     radio.checked=answers[current]===String(i);
+
+     radio.onchange=()=>{
+
+       answers[current]=String(i);
+
+       updateNavigator();
+
+     };
+
+     label.appendChild(radio);
+
+     label.appendChild(document.createTextNode(
+
+       String.fromCharCode(65+i)+". "+opt
+
+     ));
+
+     area.appendChild(label);
+
+   });
+
+ }
+
+ document.getElementById("prevBtn").disabled=current===0;
+
+ document.getElementById("nextBtn").textContent=
+
+ current===questions.length-1?"Finish →":"Next →";
+
+ updateNavigator();
+
+}
+
+function move(direction){
+
+ if(current===questions.length-1 && direction===1){
+
+   confirmSubmit();
+
+   return;
+
+ }
+
+ current+=direction;
+
+ renderQuestion();
+
+}
+
+function updateNavigator(){
+
+ let nav=document.getElementById("navigator").children;
+
+ let count=0;
+
+ questions.forEach((q,i)=>{
+
+   let answered=String(answers[i]).trim()!=="";
+
+   nav[i].className="";
+
+   if(answered){
+
+     nav[i].classList.add("answered");
+
+     count++;
+
+   }
+
+   if(i===current)nav[i].classList.add("active");
+
+ });
+
+ document.getElementById("progressText").textContent=
+
+ count+" of "+questions.length+" questions answered";
+
+ document.getElementById("progressBar").style.width=
+
+ (count/questions.length*100)+"%";
+
+}
+
+function confirmSubmit(){
+
+ let unanswered=answers.filter(a=>String(a).trim()==="").length;
+
+ let msg="Are you sure you want to submit your test?";
+
+ if(unanswered>0){
+
+   msg+="\nYou still have "+unanswered+" unanswered question(s).";
+
+ }
+
+ if(confirm(msg))submitTest();
+
+}
+
+function checkAnswer(q,userAnswer){
+
+ if(q.type!=="text"){
+
+   return userAnswer===String(q.a);
+
+ }
+
+ let clean=s=>String(s).toLowerCase()
+
+   .replace(/,/g,"")
+
+   .replace(/\s+/g,"")
+
+   .replace(/[$]/g,"");
+
+ let value=clean(userAnswer);
+
+ return q.a.some(a=>clean(a)===value);
+
+}
+
+function submitTest(){
+
+ if(finished)return;
+
+ finished=true;
+
+ clearInterval(timerInterval);
+
+ let correct=0;
+
+ questions.forEach((q,i)=>{
+
+   if(checkAnswer(q,answers[i]))correct++;
+
+ });
+
+ let score=Math.round(correct/questions.length*100);
+
+ document.getElementById("exam").classList.add("hidden");
+
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("resultName").textContent=
+
+ "Student: "+student;
+
+ document.getElementById("score").textContent=score;
+
+ document.getElementById("grade").textContent=
+
+ score>=90?"Excellent Work! 🌟":
+
+ score>=80?"Very Good! 👏":
+
+ score>=70?"Good Job! 👍":
+
+ score>=60?"Keep Practising!":
+
+ "Keep Learning! 💪";
+
+ document.getElementById("summary").textContent=
+
+ "Correct: "+correct+" | Incorrect: "+
+
+ (questions.length-correct)+" | Total: "+questions.length+
+
+ " | Time remaining: "+
+
+ Math.floor(time/60)+" minutes "+(time%60)+" seconds";
+
+}
+
+function showReview(){
+
+ document.getElementById("result").classList.add("hidden");
+
+ document.getElementById("review").classList.remove("hidden");
+
+ let html="";
+
+ questions.forEach((q,i)=>{
+
+   let ok=checkAnswer(q,answers[i]);
+
+   let correctAnswer=q.type==="text"?q.a[0]:q.opts[q.a];
+
+   html+=`
+
+   <div class="review-item">
+
+   <b>${i+1}. ${q.q}</b><br>
+
+   Your answer: ${answers[i]||"Not answered"}<br>
+
+   <span class="${ok?"correct":"wrong"}">
+
+   ${ok?"✓ Correct":"✗ Incorrect"}
+
+   </span><br>
+
+   Correct answer: <b>${correctAnswer}</b><br>
+
+   <span class="small">Explanation: ${q.exp}</span>
+
+   </div>`;
+
+ });
+
+ document.getElementById("reviewContent").innerHTML=html;
+
+}
+
+</script>
+
+</body>
+
+</html>
